@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Food | Login</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .login-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(250,250,248,0.95) 0%, rgba(250,250,248,0.7) 100%), url('images/hero_bakery.png') center/cover;
+        }
+
+        .auth-container {
+            background: var(--clr-bg-card);
+            border-radius: var(--radius-lg);
+            padding: 3rem;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: var(--shadow-hover);
+            border: 1px solid var(--clr-border);
+            text-align: center;
+        }
+
+        .auth-container h2 {
+            font-size: 2rem;
+            color: var(--clr-accent-brown);
+            margin-bottom: 0.5rem;
+        }
+
+        .auth-container p.subtitle {
+            color: var(--clr-text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid var(--clr-border);
+            border-radius: var(--radius-md);
+            font-family: var(--font-body);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--clr-accent-gold);
+            box-shadow: 0 0 0 3px rgba(192, 152, 88, 0.1);
+        }
+
+        .btn-full {
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .auth-links {
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            color: var(--clr-text-muted);
+        }
+
+        .auth-links span {
+            color: var(--clr-accent-gold-dark);
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .auth-links span:hover {
+            color: var(--clr-accent-brown);
+            text-decoration: underline;
+        }
+
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    
+    <!-- NAVIGATION (Minimal) -->
+    <nav class="navbar" style="position: absolute;">
+        <a href="index.html" class="nav-brand"><span>E-</span>Food</a>
+        <a href="index.html" class="btn btn-outline" style="padding: 0.5rem 1.5rem;">Back to Home</a>
+    </nav>
+
+    <div class="login-page">
+        <div class="auth-container">
+            
+            <!-- Login Form -->
+            <div id="login-section">
+                <h2>Welcome Back</h2>
+                <p class="subtitle">Please login to your account</p>
+                <div class="input-group">
+                    <input type="email" id="login-email" placeholder="Email Address" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="login-password" placeholder="Password" required>
+                </div>
+                <button class="btn btn-primary btn-full" onclick="login()">Login</button>
+                <div class="auth-links">
+                    Don't have an account? <span onclick="showSection('signup-section')">Sign up</span><br><br>
+                    <span onclick="showSection('reset-section')">Forgot Password?</span>
+                </div>
+            </div>
+
+            <!-- Signup Form -->
+            <div id="signup-section" class="hidden">
+                <h2>Create Account</h2>
+                <p class="subtitle">Join our artisanal bakery</p>
+                <div class="input-group">
+                    <input type="text" id="signup-name" placeholder="Full Name" required>
+                </div>
+                <div class="input-group">
+                    <input type="email" id="signup-email" placeholder="Email Address" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="signup-password" placeholder="Create Password" required>
+                </div>
+                <button class="btn btn-primary btn-full" onclick="signup()">Sign Up</button>
+                <div class="auth-links">
+                    Already have an account? <span onclick="showSection('login-section')">Login</span>
+                </div>
+            </div>
+
+            <!-- Welcome/Logged In -->
+            <div id="welcome-section" class="hidden">
+                <h2>Welcome!</h2>
+                <p class="subtitle">You are successfully logged in.</p>
+                <button class="btn btn-primary btn-full" style="margin-bottom: 1rem;" onclick="window.location.href='index.html'">Go to Shop</button>
+                <button class="btn btn-outline btn-full" onclick="logout()">Logout</button>
+            </div>
+
+            <!-- Password Reset -->
+            <div id="reset-section" class="hidden">
+                <h2>Reset Password</h2>
+                <p class="subtitle">Let's get you back into your account</p>
+                <div class="input-group">
+                    <input type="email" id="reset-email" placeholder="Email Address" required>
+                </div>
+                <button class="btn btn-primary btn-full" onclick="reset()">Send Reset Link</button>
+                <div class="auth-links">
+                    Return to <span onclick="showSection('login-section')">Login</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        let isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+        
+        function showSection(id) {
+            document.querySelectorAll('.auth-container > div').forEach(div => div.classList.add('hidden'));
+            document.getElementById(id).classList.remove('hidden');
+        }
+
+        if (isLoggedIn) {
+            showSection('welcome-section');
+        } else {
+            showSection('login-section');
+        }
+
+        function login() {
+            const email = document.getElementById('login-email').value;
+            const pass = document.getElementById('login-password').value;
+            if(email && pass) {
+                localStorage.setItem('isLoggedIn', 'true');
+                showSection('welcome-section');
+            } else {
+                alert("Please enter email and password");
+            }
+        }
+
+        function signup() {
+            const name = document.getElementById('signup-name').value;
+            const email = document.getElementById('signup-email').value;
+            const pass = document.getElementById('signup-password').value;
+            if(name && email && pass) {
+                localStorage.setItem('isLoggedIn', 'true');
+                showSection('welcome-section');
+            } else {
+                alert("Please fill all fields");
+            }
+        }
+
+        function reset() {
+            const email = document.getElementById('reset-email').value;
+            if(email) {
+                alert("Password reset link sent to " + email);
+                showSection('login-section');
+            } else {
+                alert("Please enter your email");
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('isLoggedIn');
+            showSection('login-section');
+        }
+    </script>
+</body>
+</html>
