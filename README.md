@@ -1,78 +1,80 @@
-# SweetTreats - Premium Bakery E-Commerce
+# SweetTreats - Bakery E-Commerce Website
 
-Welcome to the frontend repository of **SweetTreats**, a modern, highly interactive, and visually stunning e-commerce platform designed exclusively for premium bakeries, patisseries, and dessert shops. 
+SweetTreats is a responsive bakery e-commerce website built for browsing cakes, pastries, donuts, ice creams, and gifting products.
 
-Built with a focus on seamless user experience (UX) and high-conversion UI, SweetTreats offers an expansive shopping environment encompassing categories like Cakes, Donuts, Pastries, Ice Creams, and Gifting.
+The project focuses on a simple shopping experience with product categories, cart management, wishlist functionality, checkout interactions, and reusable frontend components.
 
-## 🌟 Key Features
+## Features
 
-* **Advanced E-Commerce UI:** Implements mega-menus, Pinterest-style masonry product grids, and smooth hover micro-animations to create a top-tier visual experience.
-* **Intelligent AI Assistant:** Features a built-in virtual assistant that provides smart product recommendations, fallback suggestions for unavailable items, and allows users to add items directly to their cart from the chat window.
-* **Dynamic Global Cart:** Persistent, client-side shopping cart utilizing `localStorage`. Users can add, remove, and update quantities instantly without page reloads, complete with toast notifications and a slide-out cart sidebar.
-* **Optimized Checkout Workflow:** A streamlined, modal-based cart and checkout process designed for high conversion rates.
-* **Component Modularity:** Reusable modals, sidebars, and navigation injected globally via a centralized rendering engine (`dynamic_render.js`) ensuring maintainability across all HTML pages.
-* **Fully Responsive:** Beautifully adapts to mobile, tablet, and desktop environments.
+- Product browsing by category
+- Cakes, pastries, donuts, ice creams, and gifting sections
+- Shopping cart with quantity management
+- Wishlist functionality
+- Product search and navigation
+- Interactive checkout flow
+- Product recommendation assistant
+- Responsive layout for desktop, tablet, and mobile
+- Reusable navigation, modals, and sidebar components
+- Client-side state management using LocalStorage
 
-## 🛠️ Tech Stack
+## Tech Stack
 
-This project is built using a lightweight, lightning-fast stack to guarantee maximum performance and zero dependency overhead:
+- HTML5
+- CSS3
+- JavaScript (ES6+)
+- LocalStorage
+- Responsive Web Design
 
-* **HTML5** - Semantic markup and structural components.
-* **CSS3** - Custom properties (variables), Flexbox, CSS Grid, and custom keyframe animations. (No heavy CSS frameworks used, ensuring 100% bespoke design).
-* **Vanilla JavaScript (ES6+)** - Powers all interactions, state management (Cart/Wishlist), AI chat logic, and dynamic DOM manipulation without the need for React or Vue.
+## Project Structure
 
-## 📁 Project Structure
-
-```
-/frontend
+```text
+SweetTreats/
 │
-├── index.html            # Main Landing Page
-├── cakes.html            # Cakes Category & Masonry Grid
-├── pastries.html         # Pastries & Croissants Collection
-├── donuts.html           # Donuts & Custom Box builder
-├── icecream.html         # Ice Cream & Gelatos
-├── gifting.html          # Gifting & Hampers
-├── cart.html             # Dedicated Shopping Bag & Checkout Page
+├── index.html
+├── cakes.html
+├── pastries.html
+├── donuts.html
+├── icecream.html
+├── gifting.html
+├── cart.html
+├── Login.html
+├── Loginpage.html
+├── Products.html
+├── about.html
+├── features.html
 │
-├── styles.css            # Global Stylesheet & Design System Tokens
-├── custom_features.css   # Mega Menu, Animations, and specialized components
+├── styles.css
+├── custom_features.css
+├── dynamic_render.js
 │
-├── dynamic_render.js     # Core JS: Global Cart State, AI Chatbot, Mega-Grids
-└── apply_fixes.cjs       # Build tool for injecting shared components
-```
+└── build/
+#How It Works
 
-## 🚀 Getting Started
+The website uses JavaScript to handle product interactions, cart updates, wishlist actions, dynamic components, and user interactions.
 
-To run this project locally, you don't need any complex build steps. 
+Cart and other temporary user data are stored in the browser using LocalStorage.
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/yourusername/sweettreats-frontend.git
-   ```
+Product Assistant
 
-2. **Navigate to the directory:**
-   ```bash
-   cd sweettreats-frontend/frontend
-   ```
+The project includes an interactive product assistant that helps users find products using keyword-based matching and locally available product data.
 
-3. **Run a local development server:**
-   You can use any local server (like Live Server in VSCode or Python's HTTP server) to serve the files. 
-   Using Node/NPM:
-   ```bash
-   npx serve .
-   ```
-   Or using Python:
-   ```bash
-   python -m http.server 3000
-   ```
+It can provide product suggestions and help users interact with the shopping experience.
 
-4. Open `http://localhost:3000` in your browser.
+#Screenshots
+##Home Page
+<img width="1907" height="995" alt="image" src="https://github.com/user-attachments/assets/5cb332f7-8220-4aaf-a893-32719294d0b7" />
+<img width="1920" height="928" alt="image" src="https://github.com/user-attachments/assets/b7b25a2d-e19c-4b49-ad1e-756bcfcbdb42" />
+<img width="1916" height="942" alt="Screenshot 2026-08-29 151456" src="https://github.com/user-attachments/assets/f30b07ca-d933-414c-b067-34844477b504" />
 
-## 💡 Usage Notes
+##Product Collection
+<img width="1897" height="938" alt="image" src="https://github.com/user-attachments/assets/3641f339-bd08-4ba8-9c77-dd214128251d" />
 
-- **Database Simulation:** Currently, product data and user state (Cart, Wishlist, Orders) are maintained locally in the browser using `localStorage`. This allows for a fully functional frontend demo without requiring a backend server.
-- **AI Chatbot:** The AI assistant uses keyword parsing and a local JSON array to recommend products instantly.
+##Shopping Cart
+<img width="1914" height="961" alt="image" src="https://github.com/user-attachments/assets/84e0e1ca-1ddd-454e-a380-122343a9cce8" />
 
-## 📄 License
+##Product Assistant
+<img width="452" height="635" alt="image" src="https://github.com/user-attachments/assets/8370b728-7b9f-406d-ad30-3181c7667311" />
 
-This project is licensed under the MIT License - see the LICENSE file for details.
+##Live Demo
+https://one-more-time-try-wrjj.vercel.app/index.html
+
